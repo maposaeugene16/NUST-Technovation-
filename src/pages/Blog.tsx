@@ -24,7 +24,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: 'March 15, 2024',
     readTime: '5 min read',
-    imageUrl: 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80',
+    imageUrl: '/blog-images/new-equipment.jpg',
   },
   {
     id: 2,
@@ -36,7 +36,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: 'March 20, 2024',
     readTime: '3 min read',
-    imageUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80',
+    imageUrl: '/blog-images/workshops.jpg',
   },
   {
     id: 3,
@@ -48,7 +48,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: 'March 25, 2024',
     readTime: '2 min read',
-    imageUrl: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80',
+    imageUrl: '/blog-images/extended-hours.jpg',
   },
   {
     id: 4,
@@ -60,7 +60,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: 'April 1, 2024',
     readTime: '7 min read',
-    imageUrl: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80',
+    imageUrl: '/blog-images/ai-research.jpg',
   },
   {
     id: 5,
@@ -72,7 +72,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: 'April 5, 2024',
     readTime: '4 min read',
-    imageUrl: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80',
+    imageUrl: '/blog-images/innovation-showcase.jpg',
   },
   {
     id: 6,

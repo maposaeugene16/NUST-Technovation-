@@ -555,7 +555,7 @@ const BlogManager: React.FC = () => {
                             alt="Blog preview" 
                             className="w-full h-48 object-cover rounded-lg"
                             onError={(e) => {
-                              (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070';
+                              (e.target as HTMLImageElement).src = '/blog-images/innovation-showcase.jpg';
                             }}
                           />
                         </div>
@@ -649,7 +649,7 @@ const BlogManager: React.FC = () => {
                           alt={post.title}
                           className="w-full h-full object-cover"
                           onError={(e) => {
-                            (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070';
+                            (e.target as HTMLImageElement).src = '/blog-images/innovation-showcase.jpg';
                           }}
                         />
                       </div>
@@ -792,7 +792,7 @@ const BlogManager: React.FC = () => {
                         alt="Blog preview" 
                         className="w-full h-48 object-cover rounded-lg"
                         onError={(e) => {
-                          (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070';
+                          (e.target as HTMLImageElement).src = '/blog-images/innovation-showcase.jpg';
                         }}
                       />
                     </div>

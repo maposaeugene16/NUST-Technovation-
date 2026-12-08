@@ -80,7 +80,7 @@ const Index = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             <Link to="/blog/1" className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
               <img 
-                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                src="/blog-images/new-equipment.jpg" 
                 alt="New Equipment" 
                 className="w-full h-48 object-cover"
               />
@@ -100,7 +100,7 @@ const Index = () => {
             
             <Link to="/blog/2" className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
               <img 
-                src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                src="/blog-images/workshops.jpg" 
                 alt="Workshop" 
                 className="w-full h-48 object-cover"
               />
@@ -120,7 +120,7 @@ const Index = () => {
             
             <Link to="/blog/3" className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
               <img 
-                src="https://images.unsplash.com/photo-1551818014-7c9e6a1e8424?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1473&q=80" 
+                src="/blog-images/extended-hours.jpg" 
                 alt="Extended Hours" 
                 className="w-full h-48 object-cover"
               />

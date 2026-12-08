@@ -18,7 +18,7 @@ export const blogPostsData = [
 </ul>
 
 <p>These upgrades will enable students and researchers to work on advanced projects including machine learning, 3D modeling, game development, and large-scale data analysis. The new systems are available for booking starting immediately.</p>`,
-    image_url: 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80',
+    image_url: '/blog-images/new-equipment.jpg',
     author: { name: 'Pro Eugene Maposa', avatar_initials: 'EM', bio: 'Professor of Software Engineering at NUST' },
     created_at: '2024-03-15',
   },
@@ -38,7 +38,7 @@ export const blogPostsData = [
 </ul>
 
 <p>All workshops include practical exercises and real-world project examples. Space is limited, so register early to secure your spot!</p>`,
-    image_url: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80',
+    image_url: '/blog-images/workshops.jpg',
     author: { name: 'Dr Tatenda Ndoro', avatar_initials: 'TN', bio: 'Senior Lecturer in Computer Science' },
     created_at: '2024-03-20',
   },
@@ -57,7 +57,7 @@ export const blogPostsData = [
 </ul>
 
 <p>All facilities will remain available including computer labs, study spaces, and printing services. Additional staff will be on hand to provide technical support during extended hours.</p>`,
-    image_url: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80',
+    image_url: '/blog-images/extended-hours.jpg',
     author: { name: 'Admin Team', avatar_initials: 'AT', bio: 'Software Development Centre Administration' },
     created_at: '2024-03-25',
   },
@@ -77,7 +77,7 @@ export const blogPostsData = [
 </ul>
 
 <p>These projects utilized our high-performance computing resources and AI development tools. We invite all students to attend the showcase event to learn more about these innovative solutions.</p>`,
-    image_url: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80',
+    image_url: '/blog-images/ai-research.jpg',
     author: { name: 'Dr Noel Nklala', avatar_initials: 'NN', bio: 'AI Research Lead at NUST' },
     created_at: '2024-04-01',
   },
@@ -98,7 +98,7 @@ export const blogPostsData = [
 </ul>
 
 <p>All registered students can access these tools during SDC operating hours. Tutorials and documentation are available to help you get started with any of these professional applications.</p>`,
-    image_url: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80',
+    image_url: '/blog-images/innovation-showcase.jpg',
     author: { name: 'Pro Eugene Maposa', avatar_initials: 'EM', bio: 'Professor of Software Engineering at NUST' },
     created_at: '2024-04-05',
   },

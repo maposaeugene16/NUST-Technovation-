@@ -41,7 +41,7 @@ const HeroSection = () => {
           <div className="md:w-1/2">
             <div className="bg-white p-6 rounded-lg shadow-lg">
               <img 
-                src="./public/NUST.jpg" 
+                src="/NUST.jpg" 
                 alt="NUST Software Development Centre" 
                 className="w-full h-64 object-cover rounded-md" 
               />

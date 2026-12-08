@@ -33,7 +33,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
             alt={post.title}
             className="w-full h-full object-cover transition-transform group-hover:scale-105 duration-300"
             onError={(e) => {
-              (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070';
+              (e.target as HTMLImageElement).src = '/blog-images/innovation-showcase.jpg';
             }}
           />
         </AspectRatio>
