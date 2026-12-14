@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/contexts/AuthContext';
+import { cancelDemoBooking, getDemoBookings } from '@/lib/demoAuth';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -25,12 +27,19 @@ const MyBookings = () => {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const { toast } = useToast();
+  const { isDemoUser } = useAuth();
 
   useEffect(() => {
     fetchMyBookings();
-  }, []);
+  }, [isDemoUser]);
 
   const fetchMyBookings = async () => {
+    if (isDemoUser) {
+      setBookings(getDemoBookings());
+      setLoading(false);
+      return;
+    }
+
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) {
@@ -72,6 +81,16 @@ const MyBookings = () => {
   };
 
   const cancelBooking = async (bookingId: string) => {
+    if (isDemoUser) {
+      cancelDemoBooking(bookingId);
+      toast({
+        title: "Booking Cancelled",
+        description: "Your booking has been cancelled successfully",
+      });
+      fetchMyBookings();
+      return;
+    }
+
     try {
       const { error } = await supabase
         .from('bookings')

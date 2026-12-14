@@ -7,6 +7,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Mail, Lock, Loader2, Eye, EyeOff, UserPlus } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
+import { DEMO_ACCOUNT } from '@/lib/demoAuth';
 import RegistrationForm from './RegistrationForm';
 
 const EmailLoginForm: React.FC = () => {
@@ -127,6 +128,28 @@ const EmailLoginForm: React.FC = () => {
       <Button type="submit" className="w-full" disabled={isLoading}>
         {isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Logging in...</> : 'Login'}
       </Button>
+
+      <div className="p-3 rounded-md bg-muted/60 border text-sm space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <p className="font-medium text-foreground">Demo Account</p>
+            <p className="text-xs text-muted-foreground">
+              Email: <span className="font-mono">{DEMO_ACCOUNT.email}</span> | Password: <span className="font-mono">{DEMO_ACCOUNT.password}</span>
+            </p>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setEmail(DEMO_ACCOUNT.email);
+              setPassword(DEMO_ACCOUNT.password);
+            }}
+          >
+            Fill Demo
+          </Button>
+        </div>
+      </div>
 
       <div className="text-center mt-4">
         <Button type="button" variant="link" className="text-sm flex items-center justify-center mx-auto" onClick={() => setRegisterMode(true)}>

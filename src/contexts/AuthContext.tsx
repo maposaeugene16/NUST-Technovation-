@@ -4,6 +4,13 @@ import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
+import {
+  DEMO_ACCOUNT,
+  clearDemoSession,
+  isDemoCredentials,
+  loadDemoSession,
+  saveDemoSession,
+} from '@/lib/demoAuth';
 
 type AuthContextType = {
   user: User | null;
@@ -20,6 +27,7 @@ type AuthContextType = {
   signOut: () => Promise<void>;
   isAdmin: boolean;
   userRole: string | null;
+  isDemoUser: boolean;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -30,6 +38,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isLoading, setIsLoading] = useState(true);
   const [userRole, setUserRole] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isDemoUser, setIsDemoUser] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
 
@@ -38,11 +47,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, currentSession) => {
         console.log('Auth state changed:', event, currentSession?.user?.email);
+
+        if (!currentSession && loadDemoSession()) {
+          return;
+        }
+
         setSession(currentSession);
         setUser(currentSession?.user ?? null);
         
         // Don't fetch profile in the callback to prevent deadlock
         if (currentSession?.user) {
+          setIsDemoUser(false);
           setTimeout(() => {
             fetchUserProfile(currentSession.user.id);
           }, 0);
@@ -50,6 +65,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           // Clear role when signing out
           setUserRole(null);
           setIsAdmin(false);
+          setIsDemoUser(false);
         }
         
         // Show toast notifications for auth events
@@ -71,6 +87,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const initAuth = async () => {
       setIsLoading(true);
       try {
+        const demoSession = loadDemoSession();
+        if (demoSession) {
+          setSession(demoSession.session);
+          setUser(demoSession.user);
+          setUserRole(DEMO_ACCOUNT.role);
+          setIsAdmin(false);
+          setIsDemoUser(true);
+          return;
+        }
+
         const { data: { session: currentSession } } = await supabase.auth.getSession();
         console.log('Initial session check:', currentSession?.user?.email);
         setSession(currentSession);
@@ -137,6 +163,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const signIn = async (email: string, password: string) => {
+    if (isDemoCredentials(email, password)) {
+      const demoAuth = saveDemoSession();
+      setSession(demoAuth.session);
+      setUser(demoAuth.user);
+      setUserRole(DEMO_ACCOUNT.role);
+      setIsAdmin(false);
+      setIsDemoUser(true);
+      toast({
+        title: 'Signed in successfully',
+        description: 'Welcome back to the demo account!',
+      });
+      return { error: null, data: demoAuth };
+    }
+
     try {
       const result = await supabase.auth.signInWithPassword({ email, password });
       console.log('Sign in result:', result);
@@ -165,6 +205,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const signOut = async () => {
+    if (isDemoUser || loadDemoSession()) {
+      clearDemoSession();
+      setSession(null);
+      setUser(null);
+      setUserRole(null);
+      setIsAdmin(false);
+      setIsDemoUser(false);
+      toast({
+        title: 'Signed out successfully',
+        description: 'You have been logged out.',
+      });
+      navigate('/login');
+      return;
+    }
+
     const { error } = await supabase.auth.signOut();
     if (error) {
       toast({
@@ -187,6 +242,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     signOut,
     isAdmin,
     userRole,
+    isDemoUser,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

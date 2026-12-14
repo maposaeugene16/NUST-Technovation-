@@ -81,6 +81,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useNavigate } from 'react-router-dom';
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from '@/contexts/AuthContext';
 import { format } from 'date-fns';
 import ComprehensiveUserTable from '@/components/admin/ComprehensiveUserTable';
 import BlogManager from '@/components/admin/BlogManager';
@@ -133,6 +134,7 @@ const Admin = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const { isDemoUser, isAdmin } = useAuth();
   const [isAddUserOpen, setIsAddUserOpen] = useState(false);
   const [isEditUserOpen, setIsEditUserOpen] = useState(false);
   const [isAddResourceOpen, setIsAddResourceOpen] = useState(false);
@@ -441,6 +443,16 @@ const Admin = () => {
   };
   
   const checkAuth = async () => {
+    if (isDemoUser && !isAdmin) {
+      toast({
+        title: "Access Denied",
+        description: "You don't have permission to access this portal",
+        variant: "destructive",
+      });
+      navigate('/dashboard');
+      return;
+    }
+
     try {
       const { data: { session }, error } = await supabase.auth.getSession();
       

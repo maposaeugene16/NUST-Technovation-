@@ -16,7 +16,7 @@ import ProjectForm from '@/components/projects/ProjectForm';
 import ProjectDetails from '@/components/projects/ProjectDetails';
 
 const Projects = () => {
-  const { user } = useAuth();
+  const { user, isDemoUser } = useAuth();
   const queryClient = useQueryClient();
   const [selectedProject, setSelectedProject] = useState(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -24,8 +24,10 @@ const Projects = () => {
   const [statusFilter, setStatusFilter] = useState<string>('all');
 
   const { data: projects = [], isLoading, refetch } = useQuery({
-    queryKey: ['projects', user?.id],
+    queryKey: ['projects', user?.id, isDemoUser],
     queryFn: async () => {
+      if (isDemoUser) return [];
+
       console.log('Fetching projects for user:', user?.id);
       
       const { data, error } = await supabase
@@ -51,7 +53,7 @@ const Projects = () => {
 
   // Real-time subscription for projects
   useEffect(() => {
-    if (!user) return;
+    if (!user || isDemoUser) return;
 
     const channel = supabase
       .channel('user-projects')
@@ -72,7 +74,7 @@ const Projects = () => {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [user, queryClient]);
+  }, [user, isDemoUser, queryClient]);
 
   const deleteProject = async (projectId: string) => {
     const { error } = await supabase

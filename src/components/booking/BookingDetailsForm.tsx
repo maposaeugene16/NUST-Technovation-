@@ -5,6 +5,8 @@ import * as z from 'zod';
 import { format } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/contexts/AuthContext';
+import { addDemoBooking } from '@/lib/demoAuth';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -41,6 +43,7 @@ interface BookingDetailsFormProps {
 
 const BookingDetailsForm: React.FC<BookingDetailsFormProps> = ({ bookingData, onBack, onBookingComplete }) => {
   const { toast } = useToast();
+  const { user, isDemoUser } = useAuth();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [isConfirmed, setIsConfirmed] = React.useState(false);
 
@@ -49,7 +52,7 @@ const BookingDetailsForm: React.FC<BookingDetailsFormProps> = ({ bookingData, on
     defaultValues: {
       fullName: '',
       studentNumber: '',
-      email: '',
+      email: user?.email || '',
       phone: '',
       purpose: '',
     },
@@ -59,15 +62,32 @@ const BookingDetailsForm: React.FC<BookingDetailsFormProps> = ({ bookingData, on
     setIsSubmitting(true);
     
     try {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) {
+      if (isDemoUser) {
+        addDemoBooking({
+          roomId: bookingData.roomId,
+          roomName: bookingData.room,
+          date: format(bookingData.date, 'yyyy-MM-dd'),
+          timeSlot: bookingData.timeSlot,
+          purpose: values.purpose,
+        });
+        setIsConfirmed(true);
+        toast({
+          title: "Booking Confirmed",
+          description: "Your demo booking has been successfully created!",
+        });
+        onBookingComplete?.();
+        return;
+      }
+
+      const { data: { user: authUser } } = await supabase.auth.getUser();
+      if (!authUser) {
         throw new Error('Please log in to make a booking');
       }
 
       const { error } = await supabase
         .from('bookings')
         .insert({
-          user_id: user.id,
+          user_id: authUser.id,
           room_id: bookingData.roomId,
           date: format(bookingData.date, 'yyyy-MM-dd'),
           time_slot: bookingData.timeSlot,

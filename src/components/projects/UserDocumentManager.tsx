@@ -62,14 +62,14 @@ interface UserDocumentManagerProps {
 }
 
 const UserDocumentManager: React.FC<UserDocumentManagerProps> = ({ projectId }) => {
-  const { user } = useAuth();
+  const { user, isDemoUser } = useAuth();
   const [uploading, setUploading] = useState<string | null>(null);
   const [uploadProgress, setUploadProgress] = useState(0);
 
   const { data: documents = [], refetch } = useQuery({
-    queryKey: ['user-documents', user?.id, projectId],
+    queryKey: ['user-documents', user?.id, projectId, isDemoUser],
     queryFn: async () => {
-      if (!user?.id) return [];
+      if (!user?.id || isDemoUser) return [];
       
       let query = supabase
         .from('project_documents')

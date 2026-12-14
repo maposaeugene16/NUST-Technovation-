@@ -13,6 +13,8 @@ import { Badge } from '@/components/ui/badge';
 import { addDays, format, isSameDay } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/contexts/AuthContext';
+import { DEMO_ROOMS, getDemoBookings } from '@/lib/demoAuth';
 import BookingDetailsForm from './BookingDetailsForm';
 
 // Time slots available for booking
@@ -52,12 +54,20 @@ const BookingCalendar = () => {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const { toast } = useToast();
+  const { isDemoUser } = useAuth();
 
   useEffect(() => {
     fetchRoomsAndBookings();
-  }, []);
+  }, [isDemoUser]);
 
   const fetchRoomsAndBookings = async () => {
+    if (isDemoUser) {
+      setRooms(DEMO_ROOMS);
+      setBookings(getDemoBookings());
+      setLoading(false);
+      return;
+    }
+
     try {
       // Fetch rooms
       const { data: roomsData, error: roomsError } = await supabase

@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/select";
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
+import { DEMO_ROOMS, getDemoBookings } from '@/lib/demoAuth';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import UserDocumentManager from '@/components/projects/UserDocumentManager';
 import { Badge } from '@/components/ui/badge';
@@ -47,7 +48,7 @@ interface Resource {
 }
 
 const Dashboard = () => {
-  const { user, signOut } = useAuth();
+  const { user, signOut, isDemoUser } = useAuth();
   const queryClient = useQueryClient();
   const [searchQuery, setSearchQuery] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
@@ -57,9 +58,24 @@ const Dashboard = () => {
 
   // Fetch user bookings using React Query with the fixed foreign key relationship
   const { data: bookings = [], isLoading: isLoadingBookings } = useQuery({
-    queryKey: ['bookings', user?.id],
+    queryKey: ['bookings', user?.id, isDemoUser],
     queryFn: async () => {
       if (!user) return [];
+
+      if (isDemoUser) {
+        return getDemoBookings().map((booking) => ({
+          id: booking.id,
+          resource: booking.rooms?.name || 'Unknown Room',
+          date: new Date(booking.date).toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          }),
+          time: booking.time_slot,
+          status: booking.status === 'confirmed' ? 'approved' : booking.status,
+          purpose: booking.purpose || 'N/A',
+        }));
+      }
       
       console.log('Fetching bookings for user:', user.id);
       
@@ -107,7 +123,7 @@ const Dashboard = () => {
 
   // Real-time subscription for bookings
   useEffect(() => {
-    if (!user) return;
+    if (!user || isDemoUser) return;
 
     const channel = supabase
       .channel('dashboard-bookings')
@@ -128,12 +144,16 @@ const Dashboard = () => {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [user, queryClient]);
+  }, [user, isDemoUser, queryClient]);
 
   // Fetch available resources
   const { data: resources = [], isLoading: isLoadingResources } = useQuery({
-    queryKey: ['resources'],
+    queryKey: ['resources', isDemoUser],
     queryFn: async () => {
+      if (isDemoUser) {
+        return DEMO_ROOMS;
+      }
+
       console.log('Fetching resources...');
       
       const { data, error } = await supabase
@@ -159,9 +179,9 @@ const Dashboard = () => {
 
   // Fetch user projects
   const { data: projects = [], isLoading: isLoadingProjects } = useQuery({
-    queryKey: ['dashboard-projects', user?.id],
+    queryKey: ['dashboard-projects', user?.id, isDemoUser],
     queryFn: async () => {
-      if (!user) return [];
+      if (!user || isDemoUser) return [];
       
       const { data, error } = await supabase
         .from('projects')
@@ -180,7 +200,7 @@ const Dashboard = () => {
 
   // Real-time subscription for projects
   useEffect(() => {
-    if (!user) return;
+    if (!user || isDemoUser) return;
 
     const channel = supabase
       .channel('dashboard-projects')
@@ -201,7 +221,7 @@ const Dashboard = () => {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [user, queryClient]);
+  }, [user, isDemoUser, queryClient]);
 
   // Filter bookings based on search query and status
   const filteredBookings = bookings.filter(booking =>
